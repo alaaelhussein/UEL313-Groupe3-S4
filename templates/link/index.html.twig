@@ -12,6 +12,7 @@
                 <th>Title</th>
                 <th>Url</th>
                 <th>Description</th>
+                <th>Tags</th>
                 <th>actions</th>
             </tr>
         </thead>
@@ -22,6 +23,7 @@
                 <td>{{ link.title }}</td>
                 <td>{{ link.url }}</td>
                 <td>{{ link.description }}</td>
+                <td>{% for tag in link.tags %}{{ tag.name }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
                 <td>
                     <a href="{{ path('app_link_show', {'id': link.id}) }}">show</a>
                     <a href="{{ path('app_link_edit', {'id': link.id}) }}">edit</a>
@@ -29,7 +31,7 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="5">no records found</td>
+                <td colspan="6">no records found</td>
             </tr>
         {% endfor %}
         </tbody>
