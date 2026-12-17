@@ -1,13 +1,10 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/form.html.twig' %}
 
-{% block title %}Edit Tag{% endblock %}
+{% set list_route = 'app_tag_index' %}
+{% set button_label = 'Mettre à jour' %}
 
-{% block body %}
-    <h1>Edit Tag</h1>
+{% block title %}Modifier le mot-clé n°{{ tag.id }}{% endblock %}
 
-    {{ include('tag/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_tag_index') }}">back to list</a>
-
+{% block delete_form %}
     {{ include('tag/_delete_form.html.twig') }}
 {% endblock %}

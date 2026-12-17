@@ -1,0 +1,10 @@
+<div class="card link-card shadow-sm mb-3">
+    <div class="card-body">
+        <h2 class="h5 card-title mb-1"><a href="{{ path('app_home_link', {id: link.id}) }}">{{ link.title }}</a></h2>
+        <div class="link-url mb-2"><a href="{{ link.url }}" target="_blank" rel="noopener" class="link-secondary">{{ link.url }}</a></div>
+        <p class="card-text mb-2">{{ link.description }}</p>
+        {% for tag in link.tags %}
+            <a href="{{ path('app_home_tag', {id: tag.id}) }}" class="badge rounded-pill tag-badge">#{{ tag.name }}</a>
+        {% endfor %}
+    </div>
+</div>

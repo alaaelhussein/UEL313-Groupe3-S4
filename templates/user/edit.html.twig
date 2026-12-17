@@ -1,0 +1,16 @@
+{% extends 'admin/form.html.twig' %}
+
+{% set list_route = 'app_user_index' %}
+{% set button_label = 'Mettre à jour' %}
+
+{% block title %}Modifier l’utilisateur n°{{ user.id }}{% endblock %}
+
+{% block notice %}
+    {% if user == app.user %}
+        <p>Vous conservez le rôle administrateur sur votre propre compte.</p>
+    {% endif %}
+{% endblock %}
+
+{% block delete_form %}
+    {{ include('user/_delete_form.html.twig') }}
+{% endblock %}

@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/link')]
+#[Route('/admin/link')]
 final class LinkController extends AbstractController
 {
     #[Route(name: 'app_link_index', methods: ['GET'])]
@@ -32,6 +32,8 @@ final class LinkController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($link);
             $entityManager->flush();
+
+            $this->addFlash('success', 'Lien ajouté.');
 
             return $this->redirectToRoute('app_link_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -59,6 +61,8 @@ final class LinkController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
+            $this->addFlash('success', 'Lien modifié.');
+
             return $this->redirectToRoute('app_link_index', [], Response::HTTP_SEE_OTHER);
         }
 
@@ -74,6 +78,7 @@ final class LinkController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$link->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($link);
             $entityManager->flush();
+            $this->addFlash('success', 'Lien supprimé.');
         }
 
         return $this->redirectToRoute('app_link_index', [], Response::HTTP_SEE_OTHER);

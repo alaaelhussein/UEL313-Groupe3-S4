@@ -1,11 +1,6 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/form.html.twig' %}
 
-{% block title %}New Link{% endblock %}
+{% set list_route = 'app_link_index' %}
+{% set button_label = 'Enregistrer' %}
 
-{% block body %}
-    <h1>Create new Link</h1>
-
-    {{ include('link/_form.html.twig') }}
-
-    <a href="{{ path('app_link_index') }}">back to list</a>
-{% endblock %}
+{% block title %}Ajouter un lien{% endblock %}

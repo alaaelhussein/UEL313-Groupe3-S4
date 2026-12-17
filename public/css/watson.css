@@ -1,0 +1,16 @@
+:root { --ink: #19365a; --teal: #076757; }
+body { background: #f4f6f9; color: var(--ink); overflow-wrap: anywhere; }
+.navbar-watson { background: var(--ink); border-bottom: 4px solid #edb756; }
+.navbar-brand { font-size: 1.55rem; font-weight: 750; letter-spacing: -.04em; }
+.navbar-dark .nav-link, .navbar-dark .navbar-text { color: white; }
+h1, .card-title { font-weight: 700; letter-spacing: -.025em; }
+.card { border: 1px solid #dae1ea; border-radius: .8rem; }
+.link-card { border-left: 4px solid var(--teal); }
+.card-title a { color: var(--ink); text-decoration: none; }
+.card-title a:hover, .tag-badge:hover { text-decoration: underline; }
+.link-url { font-size: .9rem; }
+.link-url a { color: #45617b !important; }
+.tag-badge { background: #e1f4ee; color: #07594b; padding: .5em .8em; text-decoration: none; }
+.btn-primary, .admin-sidebar .active, .badge.current { background: var(--teal); border-color: var(--teal); color: white; }
+.table-responsive .table { min-width: 620px; }
+footer { font-size: .88rem; color: #455d76; }

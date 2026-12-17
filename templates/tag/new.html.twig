@@ -1,11 +1,6 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/form.html.twig' %}
 
-{% block title %}New Tag{% endblock %}
+{% set list_route = 'app_tag_index' %}
+{% set button_label = 'Enregistrer' %}
 
-{% block body %}
-    <h1>Create new Tag</h1>
-
-    {{ include('tag/_form.html.twig') }}
-
-    <a href="{{ path('app_tag_index') }}">back to list</a>
-{% endblock %}
+{% block title %}Ajouter un mot-clé{% endblock %}

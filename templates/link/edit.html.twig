@@ -1,13 +1,10 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/form.html.twig' %}
 
-{% block title %}Edit Link{% endblock %}
+{% set list_route = 'app_link_index' %}
+{% set button_label = 'Mettre à jour' %}
 
-{% block body %}
-    <h1>Edit Link</h1>
+{% block title %}Modifier le lien n°{{ link.id }}{% endblock %}
 
-    {{ include('link/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_link_index') }}">back to list</a>
-
+{% block delete_form %}
     {{ include('link/_delete_form.html.twig') }}
 {% endblock %}

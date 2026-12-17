@@ -14,14 +14,15 @@ class LinkType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('title')
-            ->add('url')
-            ->add('description')
+            ->add('title', null, ['label' => 'Titre'])
+            ->add('url', null, ['label' => 'URL'])
+            ->add('description', null, ['label' => 'Descriptif'])
             ->add('tags', EntityType::class, [
                 'class' => Tag::class,
+                'label' => 'Mots-clés',
                 'choice_label' => 'name',
                 'multiple' => true,
-                'expanded' => false,
+                'expanded' => true,
                 'required' => false,
             ])
         ;

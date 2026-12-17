@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ currentTag is defined ? 'Mot-clé ' ~ currentTag.name : 'Accueil' }}{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-lg-8">
+            {% if currentTag is defined %}
+                <h1 class="h3 mb-3">Liens avec le mot-clé <span class="badge text-bg-primary">#{{ currentTag.name }}</span></h1>
+                <p><a href="{{ path('app_home') }}">← Tous les liens</a></p>
+            {% else %}
+                <h1 class="h3 mb-3">Les derniers liens partagés</h1>
+            {% endif %}
+
+            {% for link in links %}
+                {{ include('home/_link_card.html.twig') }}
+            {% else %}
+                <div class="alert alert-info">Aucun lien pour le moment.</div>
+            {% endfor %}
+        </div>
+        <aside class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">Mots-clés</div>
+                <div class="card-body">
+                    {% for tag in tags %}
+                        <a href="{{ path('app_home_tag', {id: tag.id}) }}" class="badge rounded-pill {{ currentTag is defined and currentTag.id == tag.id ? 'current' : '' }} tag-badge mb-1">#{{ tag.name }} ({{ tag.links|length }})</a>
+                    {% endfor %}
+                </div>
+            </div>
+        </aside>
+    </div>
+{% endblock %}

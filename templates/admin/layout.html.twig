@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="row">
+        <aside class="col-md-3 mb-4 admin-sidebar">
+            <div class="list-group">
+                <span class="list-group-item fw-bold">Back office</span>
+                {% set route = app.request.attributes.get('_route') %}
+                <a href="{{ path('app_link_index') }}" class="list-group-item list-group-item-action {{ route starts with 'app_link' ? 'active' }}">Liens</a>
+                <a href="{{ path('app_tag_index') }}" class="list-group-item list-group-item-action {{ route starts with 'app_tag' ? 'active' }}">Mots-clés</a>
+                <a href="{{ path('app_user_index') }}" class="list-group-item list-group-item-action {{ route starts with 'app_user' ? 'active' }}">Utilisateurs</a>
+            </div>
+        </aside>
+        <section class="col-md-9">
+            {% block admin %}{% endblock %}
+        </section>
+    </div>
+{% endblock %}
