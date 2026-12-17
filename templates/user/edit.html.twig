@@ -4,6 +4,9 @@
 
 {% block admin %}
     <h1 class="h3 mb-3">Modifier l’utilisateur n°{{ user.id }}</h1>
+    {% if user == app.user %}
+        <p>Vous conservez le rôle administrateur sur votre propre compte.</p>
+    {% endif %}
     <div class="card shadow-sm mb-3">
         <div class="card-body">
             {{ include('user/_form.html.twig', {'button_label': 'Mettre à jour'}) }}

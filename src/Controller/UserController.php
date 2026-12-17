@@ -15,6 +15,12 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/admin/user')]
 final class UserController extends AbstractController
 {
+    public function __construct(
+        private EntityManagerInterface $manager,
+        private UserPasswordHasherInterface $hasher
+    ) {
+    }
+
     #[Route(name: 'app_user_index', methods: ['GET'])]
     public function index(UserRepository $userRepository): Response
     {
@@ -24,26 +30,9 @@ final class UserController extends AbstractController
     }
 
     #[Route('/new', name: 'app_user_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $hasher): Response
+    public function new(Request $request): Response
     {
-        $user = new User();
-        $form = $this->createForm(UserType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setPassword($hasher->hashPassword($user, $form->get('plainPassword')->getData()));
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Utilisateur ajouté.');
-
-            return $this->redirectToRoute('app_user_index', [], Response::HTTP_SEE_OTHER);
-        }
-
-        return $this->render('user/new.html.twig', [
-            'user' => $user,
-            'form' => $form,
-        ]);
+        return $this->save($request, new User());
     }
 
     #[Route('/{id}', name: 'app_user_show', methods: ['GET'])]
@@ -55,35 +44,45 @@ final class UserController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_user_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $hasher): Response
+    public function edit(Request $request, User $user): Response
     {
-        $form = $this->createForm(UserType::class, $user, ['require_password' => false]);
+        return $this->save($request, $user);
+    }
+
+    private function save(Request $request, User $user): Response
+    {
+        $isNew = $user->getId() === null;
+        $form = $this->createForm(UserType::class, $user, ['require_password' => $isNew]);
+
+        // an admin must keep access to their own account
+        if ($user === $this->getUser()) {
+            $form->remove('roles');
+        }
+
         $form->handleRequest($request);
-
         if ($form->isSubmitted() && $form->isValid()) {
-            // keep access to the current account
-            if ($user === $this->getUser()) {
-                $user->setRoles(['ROLE_ADMIN']);
+            $password = $form->get('plainPassword')->getData();
+            if ($password) {
+                $user->setPassword($this->hasher->hashPassword($user, $password));
             }
-            $plain = $form->get('plainPassword')->getData();
-            if ($plain) {
-                $user->setPassword($hasher->hashPassword($user, $plain));
-            }
-            $entityManager->flush();
 
-            $this->addFlash('success', 'Utilisateur modifié.');
+            if ($isNew) {
+                $this->manager->persist($user);
+            }
+            $this->manager->flush();
+            $this->addFlash('success', $isNew ? 'Utilisateur ajouté.' : 'Utilisateur modifié.');
 
             return $this->redirectToRoute('app_user_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('user/edit.html.twig', [
+        return $this->render($isNew ? 'user/new.html.twig' : 'user/edit.html.twig', [
             'user' => $user,
             'form' => $form,
         ]);
     }
 
     #[Route('/{id}', name: 'app_user_delete', methods: ['POST'])]
-    public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, User $user): Response
     {
         if ($user === $this->getUser()) {
             $this->addFlash('danger', 'Vous ne pouvez pas supprimer votre propre compte.');
@@ -92,8 +91,8 @@ final class UserController extends AbstractController
         }
 
         if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($user);
-            $entityManager->flush();
+            $this->manager->remove($user);
+            $this->manager->flush();
             $this->addFlash('success', 'Utilisateur supprimé.');
         }
 
