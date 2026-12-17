@@ -1,41 +1,34 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}Link index{% endblock %}
+{% block title %}Liens (admin){% endblock %}
 
-{% block body %}
-    <h1>Link index</h1>
+{% block admin %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Liens</h1>
+        <a href="{{ path('app_link_new') }}" class="btn btn-primary">+ Ajouter un lien</a>
+    </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Title</th>
-                <th>Url</th>
-                <th>Description</th>
-                <th>Tags</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for link in links %}
-            <tr>
-                <td>{{ link.id }}</td>
-                <td>{{ link.title }}</td>
-                <td>{{ link.url }}</td>
-                <td>{{ link.description }}</td>
-                <td>{% for tag in link.tags %}{{ tag.name }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
-                <td>
-                    <a href="{{ path('app_link_show', {'id': link.id}) }}">show</a>
-                    <a href="{{ path('app_link_edit', {'id': link.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="6">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_link_new') }}">Create new</a>
+    <div class="card shadow-sm table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>#</th><th>Titre</th><th>URL</th><th>Mots-clés</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+            {% for link in links %}
+                <tr>
+                    <td>{{ link.id }}</td>
+                    <td><a href="{{ path('app_home_link', {id: link.id}) }}">{{ link.title }}</a></td>
+                    <td><small class="link-url">{{ link.url|length > 45 ? link.url|slice(0, 45) ~ '…' : link.url }}</small></td>
+                    <td>{% for t in link.tags %}<span class="badge text-bg-secondary me-1">{{ t.name }}</span>{% endfor %}</td>
+                    <td class="text-end text-nowrap">
+                        <a href="{{ path('app_link_show', {'id': link.id}) }}" class="btn btn-sm btn-outline-secondary">Voir</a>
+                        <a href="{{ path('app_link_edit', {'id': link.id}) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="text-center text-muted py-4">Aucun lien enregistré.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

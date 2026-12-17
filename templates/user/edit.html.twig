@@ -1,0 +1,16 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Modifier l’utilisateur n°{{ user.id }}{% endblock %}
+
+{% block admin %}
+    <h1 class="h3 mb-3">Modifier l’utilisateur n°{{ user.id }}</h1>
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            {{ include('user/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ path('app_user_index') }}" class="btn btn-outline-secondary">← Retour à la liste</a>
+        {{ include('user/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

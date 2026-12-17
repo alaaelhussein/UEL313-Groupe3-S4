@@ -1,11 +1,15 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}New Tag{% endblock %}
+{% block title %}Ajouter un mot-clé{% endblock %}
 
-{% block body %}
-    <h1>Create new Tag</h1>
-
-    {{ include('tag/_form.html.twig') }}
-
-    <a href="{{ path('app_tag_index') }}">back to list</a>
+{% block admin %}
+    <h1 class="h3 mb-3">Ajouter un mot-clé</h1>
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            {{ include('tag/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ path('app_tag_index') }}" class="btn btn-outline-secondary">← Retour à la liste</a>
+    </div>
 {% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Utilisateur n°{{ user.id }}{% endblock %}
+
+{% block admin %}
+    <h1 class="h3 mb-3">Utilisateur n°{{ user.id }}</h1>
+    <div class="card shadow-sm mb-3">
+        <table class="table mb-0">
+            <tbody>
+                <tr><th style="width:25%">E-mail</th><td>{{ user.email }}</td></tr>
+                <tr><th style="width:25%">Rôles</th><td>{{ user.roles|join(', ') }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ path('app_user_index') }}" class="btn btn-outline-secondary">← Retour à la liste</a>
+        <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-primary">Modifier</a>
+        {{ include('user/_delete_form.html.twig') }}
+    </div>
+{% endblock %}
