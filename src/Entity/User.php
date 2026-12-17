@@ -80,7 +80,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    // keep the password hash out of the session
+    // A.S: store a checksum in the session instead of the password hash
     public function __serialize(): array
     {
         $data = (array) $this;
@@ -92,6 +92,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[\Deprecated]
     public function eraseCredentials(): void
     {
-        // required by the symfony 7 user interface
+        // A.S: Symfony 7 still requires this method on UserInterface
     }
 }

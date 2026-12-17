@@ -25,7 +25,7 @@ security:
                 enable_csrf: true
                 target: app_home
 
-    # protect all management routes in one place
+    # A.S: only admins can open routes under /admin
     access_control:
         - { path: ^/admin, roles: ROLE_ADMIN }
 

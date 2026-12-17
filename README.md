@@ -1,6 +1,6 @@
 # Watson avec Symfony 7.4
 
-Groupe 3, UE L313. Alaa Elhussein, Joshua Nogueira De Barros et Anistratenco Serghei.
+Groupe 3, UE L313. Anistratenco Serghei, Alaa Elhussein et Joshua Nogueira De Barros.
 
 ## Installation locale
 

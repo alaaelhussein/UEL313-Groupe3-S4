@@ -54,7 +54,7 @@ final class UserController extends AbstractController
         $isNew = $user->getId() === null;
         $form = $this->createForm(UserType::class, $user, ['require_password' => $isNew]);
 
-        // an admin must keep access to their own account
+        // A.S: prevent admins from removing their own access
         if ($user === $this->getUser()) {
             $form->remove('roles');
         }
