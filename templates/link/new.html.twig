@@ -1,15 +1,6 @@
-{% extends 'admin/layout.html.twig' %}
+{% extends 'admin/form.html.twig' %}
+
+{% set list_route = 'app_link_index' %}
+{% set button_label = 'Enregistrer' %}
 
 {% block title %}Ajouter un lien{% endblock %}
-
-{% block admin %}
-    <h1 class="h3 mb-3">Ajouter un lien</h1>
-    <div class="card shadow-sm mb-3">
-        <div class="card-body">
-            {{ include('link/_form.html.twig', {'button_label': 'Enregistrer'}) }}
-        </div>
-    </div>
-    <div class="d-flex gap-2">
-        <a href="{{ path('app_link_index') }}" class="btn btn-outline-secondary">← Retour à la liste</a>
-    </div>
-{% endblock %}

@@ -3,12 +3,18 @@
 {% block title %}Mot-clé n°{{ tag.id }}{% endblock %}
 
 {% block admin %}
-    <h1 class="h3 mb-3">Mot-clé n°{{ tag.id }}</h1>
+    <h1 class="h3 mb-3">{{ block('title') }}</h1>
     <div class="card shadow-sm mb-3">
         <table class="table mb-0">
             <tbody>
                 <tr><th style="width:25%">Nom</th><td>{{ tag.name }}</td></tr>
-                <tr><th style="width:25%">Liens</th><td>{% for l in tag.links %}<div>{{ l.title }}</div>{% else %}Aucun{% endfor %}</td></tr>
+                <tr><th style="width:25%">Liens</th><td>
+                    {% for link in tag.links %}
+                        <div>{{ link.title }}</div>
+                    {% else %}
+                        Aucun
+                    {% endfor %}
+                </td></tr>
             </tbody>
         </table>
     </div>
