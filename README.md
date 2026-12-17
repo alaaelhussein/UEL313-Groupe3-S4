@@ -30,4 +30,3 @@ symfony server:start
 - Dans `/admin/user`, créer un compte sans rôle administrateur. Après reconnexion avec ce compte, `/admin` doit répondre 403.
 
 Le groupe a adapté les exemples du guide NS4 pour la gestion des comptes et les vues Bootstrap. [Sécurité Symfony](https://symfony.com/doc/7.4/security.html) et [fixtures Doctrine](https://symfony.com/bundles/DoctrineFixturesBundle/current/index.html).
-
